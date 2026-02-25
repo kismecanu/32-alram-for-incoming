@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP8266 Live Alarm</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; padding-top: 50px; }
+        .status-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        #status-text { font-size: 24px; font-weight: bold; }
+        .on { color: red; }
+        .off { color: green; }
+        .alarm-box { margin-top: 20px; padding: 20px; border: 2px solid #ccc; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="status-card">
+        <h1>ESP8266 Monitoring System</h1>
+        <div class="alarm-box">
+            <p>Current Status:</p>
+            <div id="status-text">Connecting...</div>
+        </div>
+        <p>Project ID: alram-392a5</p>
+    </div>
+
+    <script>
+        // Aapki Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHHX_M2MlBW8WSSnYYxGYki-aqEj0Cyns",
+            authDomain: "alram-392a5.firebaseapp.com",
+            databaseURL: "https://alram-392a5-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "alram-392a5",
+            storageBucket: "alram-392a5.firebasestorage.app",
+            messagingSenderId: "580414511759",
+            appId: "1:580414511759:web:0039862218e575faaceefa"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Database se "status" path ko monitor karna
+        const statusRef = database.ref('esp_status');
+        
+        statusRef.on('value', (snapshot) => {
+            const status = snapshot.val();
+            const statusElement = document.getElementById('status-text');
+            
+            if (status === "ON") {
+                statusElement.innerText = "🚨 ALARM ON 🚨";
+                statusElement.className = "on";
+                playAlarmSound(); // Optional: Alarm sound ke liye
+            } else {
+                statusElement.innerText = "✅ SYSTEM NORMAL";
+                statusElement.className = "off";
+            }
+        });
+
+        function playAlarmSound() {
+            // Agar aap sound bajana chahte hain to yahan audio file add kar sakte hain
+            console.log("Alarm is ringing!");
+        }
+    </script>
+</body>
+</html>
